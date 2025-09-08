@@ -21,7 +21,7 @@ export class Login implements OnInit {
 
   frmGroup: FormGroup;
   loginError: boolean = false;
-  coreBaseUrl: string = environment.coreBaseUrl;
+  securityBaseUrl: string = environment.securityBaseUrl;
 
   ngOnInit(): void {
     this.frmGroup = this.fb.group({
@@ -31,9 +31,10 @@ export class Login implements OnInit {
   }
 
   doLogin() {
+    let payload = this.generatePayload();
     this.loginError = false;
     // this.router.navigateByUrl('/dashboard');
-    this.http.post(this.coreBaseUrl + 'auth/login', this.frmGroup.value).subscribe((response: any) => {
+    this.http.post(this.securityBaseUrl, payload).subscribe((response: any) => {
       if (response.status) {
         this.router.navigateByUrl('/dashboard');
       } else this.loginError = true;
@@ -42,4 +43,28 @@ export class Login implements OnInit {
     })
   }
 
+  generatePayload(): any {
+    return {
+      "RequestId": "12345-REQ",
+      "RequestCliedIP": "192.168.1.10",
+      "RequestCliedAgent": "Mozilla",
+      "RequestAppIP": "",
+      "RequestAppBaseUrl": "",
+      "BusinessData": JSON.stringify({
+          UserId: this.frmGroup.value.username,
+          Password: this.frmGroup.value.password,
+          Application: "6"
+        }),
+      "FunctionId": "",
+      "BranchId": "",
+      "UserId": this.frmGroup.value.username,
+      "InstitueId": "",
+      "SessionId": "SESSION-7890",
+      "RequestDateTime": "2025-08-25T12:34:56Z",
+      "SessionTimeout": 0,
+      "ApplicationId": 0
+    };
+  }
+
 }
+ 
