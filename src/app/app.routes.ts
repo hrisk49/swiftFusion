@@ -1,11 +1,12 @@
 import {Routes} from '@angular/router';
 import {Layout} from './layout/layout';
 import {Login} from './core/auth/login/login';
+import { Dashboard } from './modules/landing/feature/dashboard/dashboard';
 
 export const routes: Routes = [
 
-  {path: '', redirectTo: 'login', pathMatch: 'full'},
-  {path: 'login', component: Login},
+  // {path: '', redirectTo: 'dashboard', pathMatch: 'full'},
+  // {path: 'login', component: Dashboard},
   {
     path: '', component: Layout,
     data: {

@@ -362,7 +362,7 @@ validateRequiredFields(): boolean {
     'subCategory',
     'officeCode',
     'number'
-    // Remove 'textArea' from required if express processing is enabled
+    
   ];
   
   // Check if express processing is enabled (switch is on)
@@ -874,7 +874,6 @@ debugFormState(): void {
   onTransactionEdit(serializedData: string): void {
     const transaction = JSON.parse(serializedData);
     
-    // Pre-populate form with transaction data for editing
     this.frmGroup.patchValue({
       amount: transaction.amount,
       currency: transaction.currency,
@@ -988,7 +987,7 @@ debugFormState(): void {
       this.sampleTransactions.set([...currentTransactions, newTransaction]);
       
       // Reset form
-      this.resetFormWithDefaults();
+      // this.resetFormWithDefaults();
       
       this.toastr.success(`Transaction ${newTransaction.id} added to grid`, 'Transaction Added');
     } else {

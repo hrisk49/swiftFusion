@@ -75,7 +75,7 @@
       </select>
 
       @if (frmGroup().get(controlName())?.invalid && (frmGroup().get(controlName())?.touched || frmGroup().get(controlName())?.dirty)) {
-        <div class="text-red-500 text-xs mt-1">
+        <div class="text-red-500 text-xs mt-1 error-message">
           {{ label() }} is required..!
         </div>
       }
